@@ -1,0 +1,8 @@
+universe: [NVDA, AAPL, MSFT]   # PLACEHOLDERS: replace with data/universe/moomoo_shariah_us.csv (docs/DECISIONS.md D2)
+bars:
+  timeframes: [D1, H1, M5]   # max history depth per timeframe still to be established (P1)
+  adjusted_for_corporate_actions: unknown   # verify via API test / support
+costs:
+  commission_per_trade_usd: 0.0
+  fx_spread_pct: 0.0
+  exchange_fees_pct: 0.0

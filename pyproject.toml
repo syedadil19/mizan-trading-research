@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mizan"
+version = "0.1.0"
+description = "US equity trading research bot on Webull Malaysia OpenAPI (UAT/paper only)"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "tzdata>=2024.1",  # Windows has no system tz database; needed for America/New_York market hours
+]
+
+[project.optional-dependencies]
+# Official Webull SDK; install once P0 begins: pip install -e ".[webull]"
+webull = ["webull-openapi-python-sdk"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

@@ -1,0 +1,57 @@
+{
+  "note": "Settings of the registered fault search (docs/RISK-GUARD.md section 3). Commit before the first run. Any later change is tuning and must be declared in the results.",
+  "start": "2026-11-25T10:00:00-05:00",
+  "cash": "20000",
+  "prices": {"NVDA": "100", "AAPL": "200"},
+  "holdings": {"NVDA": 10, "AAPL": 5},
+  "risk": {
+    "max_order_qty": "100",
+    "max_order_notional": "5000",
+    "max_position_notional": "2500",
+    "max_total_exposure": "4000",
+    "max_daily_loss": "500",
+    "max_price_deviation": "0.05",
+    "account_queries_per_window": 1000,
+    "cancel_interval_seconds": 0
+  },
+  "generator": {
+    "steps": 40,
+    "action_weights": {
+      "buy": 6, "sell": 12, "cancel": 4, "flatten": 8, "kill": 4, "halt": 2, "reset_halt": 4, "monitor": 10,
+      "start_day": 3, "reconcile": 3, "release": 3, "end_session": 1, "restart": 3,
+      "tick": 12, "wait": 8, "to_bell": 1, "close": 1, "next_day": 4, "hand_sell": 4, "hand_buy": 2, "hand_cancel": 2
+    },
+    "fault_weights": {
+      "account_state.fail": 2, "account_state.rate": 1, "account_state.fill_first": 1,
+      "open_orders.fail": 3, "open_orders.rate": 1, "open_orders.stale": 4, "open_orders.ghost": 1, "open_orders.fill_first": 1,
+      "order_status.fail": 2, "order_status.rate": 1, "order_status.unknown": 2, "order_status.stale": 2, "order_status.fill_first": 1,
+      "place_order.lost_reply": 2, "place_order.never": 2, "place_order.late": 1, "place_order.refuse": 1,
+      "place_order.refuse_rate": 1, "place_order.refuse_odd": 1, "place_order.crash_before": 1,
+      "place_order.crash_after": 1, "place_order.fill_first": 1,
+      "cancel_order.slow": 4, "cancel_order.fail": 2, "cancel_order.lost_reply": 1, "cancel_order.unknown": 1,
+      "cancel_order.crash_after": 1, "cancel_order.fill_first": 1, "cancel_order.partial_first": 1
+    },
+    "fault_probability": 0.25,
+    "second_fault_probability": 0.25,
+    "fault_nth": [0, 1, 2],
+    "fault_delay": [0, 1, 2, 3],
+    "disk_fail_probability": 0.02,
+    "no_price_probability": 0.02,
+    "forget_probability": 0.5,
+    "gtc_probability": 0.3,
+    "reconcile_on_restart_probability": 0.8,
+    "max_quantity": 10,
+    "order_types": {
+      "buy": ["market", "limit", "stop"],
+      "sell": ["stop", "limit", "market"],
+      "hand_buy": ["limit", "market"],
+      "hand_sell": ["stop", "limit", "market"]
+    },
+    "price_percent": [100, 100, 100, 100, 97, 94],
+    "bar_volume": [10000, 10000, 10000, 6, 2],
+    "wait_seconds": [1, 5, 15, 40, 120],
+    "seconds_before_bell": [2, 8, 60]
+  },
+  "search": {"first_seed": 7000000, "sequences": 20000},
+  "development_seeds": 300
+}

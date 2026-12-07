@@ -1,0 +1,37 @@
+# Secrets: .env and any variant, but the blank template stays tracked
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Generated output (guard state file, reports, ...) but keep the folder itself
+output/*
+!output/.gitkeep
+
+# Logs (the Webull SDK writes webull_trade_sdk.log, which records request headers incl. the app key)
+*.log
+webull_*.log*
+webull_trade_sdk.log
+
+# The Webull SDK stores its 2FA access token in ./conf/token.txt unless redirected (the adapter
+# redirects it outside the repo; these are the backstop)
+conf/
+token.txt
+**/token.txt
+
+# Atomic-write temp files of the guard's state file
+*.tmp
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Third-party provider data (Moomoo/Elzar Shariah list): not ours to publish
+data/universe/*.csv
+
+# Market data (licensed, never committed); the README explaining the folder stays
+data/bars/*
+!data/bars/README.md

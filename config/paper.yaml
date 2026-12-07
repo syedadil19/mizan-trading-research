@@ -1,0 +1,32 @@
+environment: uat
+hosts:
+  uat:
+    api: my-api.uat.webullbroker.com
+    events: my-events-api.uat.webullbroker.com
+    quotes: data-api.uat.webullbroker.com
+  prod:   # reference only; not used until live authority is explicitly granted
+    api: api.webull.com.my
+    events: events-api.webull.com.my
+    quotes: data-api.webull.com.my
+universe: [NVDA, AAPL, MSFT]   # PLACEHOLDERS: replace with data/universe/moomoo_shariah_us.csv (docs/DECISIONS.md D2)
+session: regular_hours_only
+allowed_order_types: [MARKET, LIMIT, STOP_LOSS, STOP_LOSS_LIMIT]
+time_in_force: [DAY, GTC]
+rate_limits:               # the STRICTER of docs vs support reply (2026-11-24) until measured in UAT
+  market_data_http: {requests: 60, per_seconds: 60}     # docs; support says key endpoints 300/min (prod)
+  stream_subscribe: {requests: 60, per_seconds: 60}
+  account_queries: {requests: 10, per_seconds: 30}      # docs; support says 2/s order/position enquiries (prod)
+  orders: {requests: 15, per_seconds: 1}                # docs; support says 600/min place/amend/cancel (prod)
+  batch_orders: {requests: 150, per_seconds: 60}        # support reply only; we do not use batch orders
+history_bars_per_request: {daily: 1200, hourly: 1200, five_minute: 1200, one_minute: 1650}
+sim:                       # SimBroker.from_config: realistic paper-trading inputs (all keys required)
+  commission_per_trade_usd: 0.0   # promotional zero; set from the live fee schedule before relying on results
+  slippage_bps: 5                 # conservative proxy for half-spread + impact on liquid large caps; measure it
+  limit_touch_fills: false        # limit orders must trade THROUGH the price to fill
+  max_participation: 0.05         # fills capped at 5% of bar volume (requires bars with volume)
+  settlement_sessions: 1          # T+1: sale proceeds cannot fund buys until the next session
+  gap_reserve_buffer: 0.02        # cash reserved above the reference price for market/stop buys
+costs:                     # inputs only; commission is promotional, verify before relying on it
+  commission_per_trade_usd: 0.0
+  fx_spread_pct: 0.0
+  exchange_fees_pct: 0.0
